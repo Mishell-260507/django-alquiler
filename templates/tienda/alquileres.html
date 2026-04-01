@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>🎬 Alquileres</h2>
+
+<a href="{% url 'crear_alquiler' %}">
+    <button>➕ Nuevo alquiler</button>
+</a>
+
+{% for alquiler in alquileres %}
+<div class="card">
+
+    <b>{{ alquiler.cliente.nombre }}</b> alquiló
+    <b>{{ alquiler.pelicula.titulo }}</b>
+
+    <p> Precio: S/ {{ alquiler.precio }}</p>
+
+    <p>📅 Inicio: {{ alquiler.fecha_alquiler }}</p>
+
+    <p>
+        📅 Devolución:
+        {% if alquiler.fecha_devolucion %}
+        {{ alquiler.fecha_devolucion }}
+        {% else %}
+        No devuelto 
+        {% endif %}
+    </p>
+
+    <p>
+        Estado:
+        {% if alquiler.pagado %}
+        Pagado ✅
+        {% else %}
+        Pendiente 
+        {% endif %}
+    </p>
+
+    {% if not alquiler.pelicula.disponible %}
+    <a href="{% url 'devolver_pelicula' alquiler.id %}">🟢 Devolver</a>
+    {% endif %}
+
+    {% if not alquiler.pagado %}
+    <a href="{% url 'marcar_pagado' alquiler.id %}"> Pagar</a>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

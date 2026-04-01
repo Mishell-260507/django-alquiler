@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Lista de Películas </h2>
+
+    <ul>
+        {% for pelicula in peliculas %}
+            <li>
+                {{ pelicula.titulo }} - {{ pelicula.anio }}
+            </li>
+        {% empty %}
+            <li>No hay películas registradas</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
