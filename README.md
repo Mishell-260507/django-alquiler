@@ -1,127 +1,102 @@
 #  Sistema de Alquiler de Películas (Django)
 
 Aplicación web desarrollada con Django para la gestión de alquileres de películas, clientes y ventas.  
-Incluye validaciones, reportes, simulación de ventas y exportación de datos.
+Proyecto académico enfocado en el uso de Django puro (sin frameworks externos) y buenas prácticas de desarrollo backend.
 
 ---
 
-##  Descripción
+##  Información del Alumno
 
-Este sistema permite:
-
-- Registrar categorías de películas
-- Gestionar películas disponibles
-- Registrar clientes
-- Realizar alquileres
-- Controlar disponibilidad de películas
-- Registrar devoluciones
-- Generar ventas (alquileres pagados)
-- Filtrar ventas por categoría
-- Simular ventas con precios aleatorios
-- Exportar ventas a CSV
-- Ejecutar pruebas automáticas
+- Nombre: Katyusca Mishell Flores Torres  
+- Código: 1601079  
+- Token de entrega: KP1JJV6WK1TE  
+- Rama: alumno/katyusca-mishell-flores-torres-KP1J  
 
 ---
 
-##  Tecnologías utilizadas
+##  Objetivo del Proyecto
 
-- Python 3.14.3
+Desarrollar un sistema completo utilizando Django que permita gestionar:
+
+- Películas
+- Clientes
+- Alquileres
+- Ventas
+
+Aplicando conceptos reales de desarrollo como:
+- ORM avanzado
+- Seguridad
+- Transacciones
+- Testing
+- Logging
+
+---
+
+##  Funcionalidades
+
+###  Gestión principal
+- Registro de clientes
+- Registro de películas
+- Registro de alquileres
+- Control de disponibilidad de películas
+- Devolución de películas
+
+###  Ventas
+- Marcar alquileres como pagados
+- Visualización de ventas
+- Cálculo de total vendido
+- Exportación de ventas a CSV
+
+###  Simulación
+- Generación de ventas aleatorias
+- Acceso restringido solo a supervisores
+
+###  Interfaz
+- Diseño limpio con CSS
+- Navegación con menú superior
+- Página de inicio tipo landing
+
+---
+
+##  Seguridad
+
+- Sistema de roles con grupos:
+  - **Cajero**
+  - **Supervisor**
+- Restricción de vistas mediante `user_passes_test`
+- Permisos personalizados desde el admin
+
+---
+
+## Tecnologías utilizadas
+
+- Python 3
 - Django
 - SQLite
-- HTML / CSS
+- HTML + CSS
 
 ---
 
-##  Estructura del proyecto
+## Retos implementados
 
-django-alquiler/
-├── manage.py # Comando principal de Django
-├── README.md # Documentación del proyecto
-├── requirements.txt # Dependencias
-├── db.sqlite3 # Base de datos local
-├── alquiler_site/ # Configuración del proyecto
-├── tienda/ # Aplicación principal
-│ ├── models.py # Modelos (Categoria, Pelicula, Cliente, Alquiler)
-│ ├── views.py # Lógica del sistema
-│ ├── forms.py # Formularios
-│ ├── admin.py # Panel de administración
-│ ├── tests.py # Pruebas automáticas
-│ └── urls.py # Rutas de la app
-└── templates/ # Plantillas HTML
-
+| Reto | Descripción |
+|------|------------|
+| 15 | Cálculo de ticket promedio con ORM |
+| 38 | DetailView con métricas |
+| 57 | Mejora de admin |
+| 59 | Optimización del admin |
+| 65 | Permisos por grupo |
+| 66 | Restricción por rol (supervisor) |
+| 69 | Seguridad en vistas |
+| 76 | Uso de `transaction.atomic` |
+| 89 | Testing con Django |
+| 94 | Logging de errores |
 
 ---
 
-## Requisitos
+## Testing
 
-- Python 3.x
-- pip
-- Virtualenv (recomendado)
-
----
-
-##  Instalación y configuración
-
-1. Clonar el repositorio:
+Ejecutar pruebas con:
 
 ```bash
-git clone <URL_DEL_REPO>
-cd django-alquiler
-
-Crear entorno virtual:
-python -m venv .venv
-
-Activar entorno virtual:
-.venv\Scripts\activate
-
-Instalar dependencias:
-pip install -r requirements.txt
-
-Aplicar migraciones:
-python manage.py migrate
-
-Crear superusuario:
-python manage.py createsuperuser
-
-Ejecutar el proyecto:
-python manage.py runserver
-
-Abrir en navegador:
-http://127.0.0.1:8000/
-
-Ejecutar pruebas: 
 python manage.py test
-
-
-Funcionalidades implementadas
-
-✔ CRUD de películas, clientes y categorías
-✔ Registro de alquileres
-✔ Control de disponibilidad de películas
-✔ Validación: no duplicar alquiler el mismo día
-✔ Botón de devolución de películas
-✔ Reporte de ventas por categoría
-✔ Simulación de ventas con rango de precios
-✔ Exportación de ventas a CSV
-✔ Pruebas automáticas con Django
-
-Reglas de negocio
-Una película no puede alquilarse si no está disponible
-Al alquilar, la película pasa a no disponible
-Al devolver, vuelve a disponible
-Una venta = alquiler con pagado=True
-No se permite duplicar alquiler del mismo cliente, misma película y misma fecha
-Exportación de datos
-
-El sistema permite descargar un archivo .csv con:
-
-Fecha
-Cliente
-Película
-Categoría
-Precio
-
-
-Proyecto desarrollado como parte del curso de Diseño y Desarrollo de Soluciones IOT de la carrera Ingeniería de Software con Inteligencia Artificial.
-
-

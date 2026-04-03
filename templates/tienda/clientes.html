@@ -1,14 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Lista de Clientes 👤</h2>
+<h1> Lista de Clientes</h1>
 
-    <ul>
-        {% for cliente in clientes %}
-            <li>{{ cliente.nombre }} - {{ cliente.email }}</li>
-        {% empty %}
-            <li>No hay clientes registrados</li>
-        {% endfor %}
-    </ul>
+{% for c in clientes %}
+    <div class="card">
+        {{ c.nombre }} - {{ c.email }}
+    </div>
+{% endfor %}
 
 {% endblock %}

@@ -1,6 +1,7 @@
 from django.test import TestCase
 from .models import Cliente, Pelicula, Categoria, Alquiler
 from django.utils import timezone
+from django.test import TestCase
 
 
 class AlquilerTest(TestCase):
@@ -22,7 +23,7 @@ class AlquilerTest(TestCase):
             cliente=self.cliente,
             pelicula=self.pelicula,
             precio=10.0,
-            pagado=False,
+            estado='pagado',
             fecha_alquiler=timezone.now()
         )
 
@@ -30,3 +31,9 @@ class AlquilerTest(TestCase):
         self.assertEqual(alquiler.precio, 10.0)
         self.assertEqual(alquiler.cliente.nombre, "Juan")
         self.assertEqual(alquiler.pelicula.titulo, "Avatar")
+
+class ClienteTest(TestCase):
+
+    def test_creacion(self):
+        c = Cliente.objects.create(nombre="Test")
+        self.assertEqual(c.nombre, "Test")        
